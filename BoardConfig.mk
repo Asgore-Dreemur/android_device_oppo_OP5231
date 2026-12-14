@@ -95,6 +95,9 @@ BOARD_VNDK_VERSION := current
 # Platform
 TARGET_BOARD_PLATFORM := mt6833
 
+# Build MTK HALs (vibrator, power) from source
+BOARD_HAS_MTK_HARDWARE := true
+
 # Properties
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/configs/props/system.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/configs/props/vendor.prop

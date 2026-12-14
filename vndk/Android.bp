@@ -1,0 +1,18 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_prebuilt_library_shared {
+    name: "libutils-v32",
+    vendor: true,
+    check_elf_files: false,
+    target: {
+        android_arm: {
+            srcs: ["libutils.so"],
+        },
+        android_arm64: {
+            srcs: ["libutils64.so"],
+        },
+    },
+}

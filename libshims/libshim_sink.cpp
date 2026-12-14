@@ -5,6 +5,7 @@
  */
 
 #include <media/AudioTrack.h>
+#include <media/stagefright/MediaMuxer.h>
 
 using namespace android;
 
@@ -39,4 +40,14 @@ void _ZN7android10AudioTrackC1E19audio_stream_type_tj14audio_format_t20audio_cha
       attributionSource, pAttributes, doNotReconnect, maxRequiredSpeed,
       selectedDeviceId);
 }
+}
+
+// OPPO's libsink.so calls the pre-Android-13 MediaMuxer::create() factory,
+// which was removed upstream in favour of the public constructor. libsink
+// passes (int fd, OutputFormat) and expects a raw MediaMuxer* that it adopts
+// into an sp<> (verified from its disassembly), so reimplement that ABI on top
+// of the current constructor.
+extern "C" MediaMuxer* _ZN7android10MediaMuxer6createEiNS_14MediaMuxerBase12OutputFormatE(
+    int fd, int format) {
+  return new MediaMuxer(fd, static_cast<MediaMuxerBase::OutputFormat>(format));
 }

@@ -113,6 +113,7 @@ PRODUCT_PACKAGES += \
     libcamera_metadata_shim
 
 PRODUCT_PACKAGES += \
+    android.hardware.drm@1.4-service.clearkey \
     android.hardware.drm@1.4.vendor
 
 # FM Radio
@@ -156,7 +157,8 @@ PRODUCT_PACKAGES += \
 
 # Vibrator
 PRODUCT_PACKAGES += \
-    android.hardware.vibrator-V2-ndk.vendor
+    android.hardware.vibrator-V2-ndk.vendor \
+    android.hardware.vibrator-service.mediatek
 
 # Graphics
 PRODUCT_PACKAGES += \
@@ -363,11 +365,18 @@ PRODUCT_PACKAGES += \
 	android.hardware.usb.gadget@1.0.vendor \
 	android.hardware.usb.gadget@1.1.vendor
 	
+# Vibrator
+PRODUCT_PACKAGES += \
+	android.hardware.vibrator-V2-cpp.vendor
+
 # VNDK
 PRODUCT_PACKAGES += \
 	libutils-v32
     
 # WiFi
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/wifi/vendor_hals/mtk.xml:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/vendor_hals/mtk.xml
+
 PRODUCT_PACKAGES += \
     android.hardware.wifi@1.0-service \
     android.hardware.wifi.supplicant@1.0.vendor \
